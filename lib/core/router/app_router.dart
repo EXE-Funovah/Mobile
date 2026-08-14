@@ -18,6 +18,14 @@ import '../../features/quiz/pages/upload_page.dart';
 import '../../features/flashcard/pages/flashcard_preview_page.dart';
 import '../../features/flashcard/pages/flashcard_study_page.dart';
 import '../../features/quiz/pages/generate_quiz_from_doc_page.dart';
+import '../../features/quiz/pages/document_trash_page.dart';
+import '../../features/teacher/pages/teacher_shell.dart';
+import '../../features/classes/pages/create_class_page.dart';
+import '../../features/classes/pages/teacher_class_detail_page.dart';
+import '../../features/classes/pages/assign_flashcard_page.dart';
+import '../../features/classes/pages/student_classes_page.dart';
+import '../../features/classes/pages/join_class_page.dart';
+import '../../features/classes/pages/assignment_study_page.dart';
 import '../../features/student/pages/account_page.dart';
 import '../../features/student/pages/payment_history_page.dart';
 import '../../features/student/pages/payment_page.dart';
@@ -148,12 +156,53 @@ final routerProvider = Provider<GoRouter>((ref) {
           return QuizResultPage(score: score, total: total);
         },
       ),
-      // Teacher dùng chung UI với Student (theo design handoff).
-      // Sau này có thể tách riêng nếu cần.
-      GoRoute(path: '/teacher', builder: (_, _) => const StudentShell()),
+      // Teacher có shell riêng (Trang chủ / Lớp học / Thư viện / Mascot AI / Tôi).
+      GoRoute(path: '/teacher', builder: (_, _) => const TeacherShell()),
       GoRoute(
         path: '/teacher/quiz-from-doc',
         builder: (_, _) => const CreateQuizFromDocPage(),
+      ),
+      GoRoute(
+        path: '/teacher/create-class',
+        builder: (_, _) => const CreateClassPage(),
+      ),
+      GoRoute(
+        path: '/teacher/class',
+        builder: (ctx, st) {
+          final id = int.tryParse(st.uri.queryParameters['id'] ?? '');
+          if (id == null) return const TeacherShell();
+          return TeacherClassDetailPage(classId: id);
+        },
+      ),
+      GoRoute(
+        path: '/teacher/assign-flashcard',
+        builder: (ctx, st) {
+          final id = int.tryParse(st.uri.queryParameters['classId'] ?? '');
+          if (id == null) return const TeacherShell();
+          return AssignFlashcardPage(classId: id);
+        },
+      ),
+      // Student — lớp học & flashcard được giao
+      GoRoute(
+        path: '/student/classes',
+        builder: (_, _) => const StudentClassesPage(),
+      ),
+      GoRoute(
+        path: '/student/join-class',
+        builder: (_, _) => const JoinClassPage(),
+      ),
+      GoRoute(
+        path: '/student/assignment-study',
+        builder: (ctx, st) {
+          final id = int.tryParse(st.uri.queryParameters['id'] ?? '');
+          final title = st.uri.queryParameters['title'] ?? 'Flashcard';
+          if (id == null) return const StudentShell();
+          return AssignmentStudyPage(assignmentId: id, title: title);
+        },
+      ),
+      GoRoute(
+        path: '/student/trash',
+        builder: (_, _) => const DocumentTrashPage(),
       ),
       GoRoute(
         path: '/parent',

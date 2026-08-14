@@ -84,6 +84,28 @@ class ApiConstants {
   static const String billingCreatePaymentLink =
       '/api/Billing/create-payment-link';
   static const String billingMyOrders = '/api/Billing/orders/me';
+  static String billingCancelOrder(int orderCode) =>
+      '/api/Billing/orders/$orderCode/cancel';
+
+  // ============ Lớp học (Flashcard Class) ============
+  static const String classes = '/api/classes';
+  static const String classesMine = '/api/classes/mine'; // Teacher
+  static const String classesEnrolled = '/api/classes/enrolled'; // Student
+  static String classesSearch(String q) =>
+      '/api/classes/search?q=${Uri.encodeQueryComponent(q)}';
+  static const String classesJoin = '/api/classes/join';
+  static String classById(int id) => '/api/classes/$id';
+  static String classMember(int classId, int studentId) =>
+      '/api/classes/$classId/members/$studentId';
+  static String classFlashcards(int classId) =>
+      '/api/classes/$classId/flashcards';
+
+  // ============ Flashcard Assignment (Student) ============
+  static const String flashcardAssignmentsMe = '/api/flashcard-assignments/me';
+  static String flashcardAssignmentStudy(int assignmentId) =>
+      '/api/flashcard-assignments/$assignmentId/study';
+  static String flashcardAssignmentProgress(int assignmentId, int questionId) =>
+      '/api/flashcard-assignments/$assignmentId/cards/$questionId/progress';
 
   // ============ Quiz ============
   static const String quizzes = '/api/Quiz';
@@ -97,7 +119,10 @@ class ApiConstants {
   // ============ Document ============
   static const String documents = '/api/Document';
   static const String documentsMe = '/api/Document/me';
+  static const String documentsTrash = '/api/Document/me/trash';
   static const String documentsPresign = '/api/Document/generate-upload-url';
+  static String documentToggleDelete(int id) =>
+      '/api/Document/$id/toggle-delete';
 
   // ============ Game Template ============
   static const String gameTemplates = '/api/GameTemplate';

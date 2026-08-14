@@ -128,9 +128,67 @@ class _OrderCard extends ConsumerWidget {
             const SizedBox(height: 8),
             _InfoRow(label: 'Thanh toán lúc', value: _fmt(order.paidAt!)),
           ],
+          if (order.status.toLowerCase() == 'pending') ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _confirmCancel(context, ref),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: t.danger,
+                  side: BorderSide(color: t.danger.withValues(alpha: 0.4)),
+                  padding: const EdgeInsets.symmetric(vertical: 11),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                icon: const Icon(Icons.close_rounded, size: 18),
+                label: const Text(
+                  'Huỷ đơn',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> _confirmCancel(BuildContext context, WidgetRef ref) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Huỷ đơn này?'),
+        content: Text('Đơn #${order.orderCode} đang chờ thanh toán sẽ bị huỷ.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Không'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Huỷ đơn'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    try {
+      await BillingApi.instance.cancelOrder(order.orderCode);
+      ref.invalidate(paymentHistoryProvider);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Đã huỷ đơn.')));
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Huỷ thất bại: ${e.toString().replaceFirst('Exception: ', '')}'),
+        ),
+      );
+    }
   }
 }
 

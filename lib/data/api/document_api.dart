@@ -80,6 +80,30 @@ class DocumentApi {
     _ensureOk(res);
   }
 
+  /// GET /api/Document/me/trash — tài liệu đã xoá mềm của user (thùng rác).
+  Future<List<DocumentDto>> getTrash() async {
+    final res = await _dio.get(ApiConstants.documentsTrash);
+    _ensureOk(res);
+    final data = res.data;
+    if (data is List) {
+      return data
+          .whereType<Map>()
+          .map((e) => DocumentDto.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
+    }
+    return const [];
+  }
+
+  /// PATCH /api/Document/{id}/toggle-delete — xoá mềm ↔ khôi phục.
+  ///
+  /// Khi khôi phục, backend có thể trả lỗi nếu Freemium đã đủ tài liệu active
+  /// (message ném ra ở đây để UI hiển thị + gợi ý xoá bớt / nâng cấp).
+  Future<DocumentDto> toggleDelete(int id) async {
+    final res = await _dio.patch(ApiConstants.documentToggleDelete(id));
+    _ensureOk(res);
+    return DocumentDto.fromJson(Map<String, dynamic>.from(res.data as Map));
+  }
+
   /// PUT file thẳng lên S3 bằng presigned URL.
   ///
   /// S3 từ chối request có Authorization header dư, nên dùng Dio rỗng.

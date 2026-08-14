@@ -310,6 +310,22 @@ class StudentProfileTab extends ConsumerWidget {
               Divider(color: t.line, height: 1),
               _tile(
                 t,
+                Icons.groups_outlined,
+                'Lớp học của tôi',
+                'Flashcard được giao',
+                () => context.push('/student/classes'),
+              ),
+              Divider(color: t.line, height: 1),
+              _tile(
+                t,
+                Icons.delete_outline,
+                'Thùng rác',
+                'Tài liệu đã xoá',
+                () => context.push('/student/trash'),
+              ),
+              Divider(color: t.line, height: 1),
+              _tile(
+                t,
                 Icons.notifications_outlined,
                 'Thông báo',
                 'Nhắc học & cập nhật',

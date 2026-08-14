@@ -95,6 +95,20 @@ class BillingApi {
     }
   }
 
+  /// PATCH /api/Billing/orders/{orderCode}/cancel — huỷ đơn đang `Pending`.
+  Future<void> cancelOrder(int orderCode) async {
+    try {
+      final res = await _dio.patch(ApiConstants.billingCancelOrder(orderCode));
+      final status = res.statusCode ?? 0;
+      if (status >= 200 && status < 300) return;
+      throw Exception(_extractError(res.data, status));
+    } on DioException catch (e) {
+      throw Exception(
+        _extractError(e.response?.data, e.response?.statusCode ?? 0),
+      );
+    }
+  }
+
   String _extractError(dynamic data, int status) {
     if (data is Map && data['message'] != null) {
       return data['message'].toString();

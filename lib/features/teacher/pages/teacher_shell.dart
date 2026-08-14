@@ -8,6 +8,7 @@ import '../../auth/providers/session_refresh.dart';
 import '../../mascot_chat/pages/mascot_ai_page.dart';
 import '../../shared/widgets/decorative_blob.dart';
 import '../../shared/widgets/mascot_avatar.dart';
+import '../../classes/pages/teacher_classes_tab.dart';
 
 class TeacherShell extends ConsumerStatefulWidget {
   const TeacherShell({super.key});
@@ -21,8 +22,8 @@ class _TeacherShellState extends ConsumerState<TeacherShell> {
 
   final _pages = const [
     _HomeTab(),
+    TeacherClassesTab(),
     _LibraryTab(),
-    _SessionsTab(),
     MascotAiPage(),
     _ProfileTab(),
   ];
@@ -46,14 +47,14 @@ class _TeacherShellState extends ConsumerState<TeacherShell> {
               label: 'Trang chủ',
             ),
             NavigationDestination(
+              icon: Icon(Icons.groups_outlined),
+              selectedIcon: Icon(Icons.groups_rounded),
+              label: 'Lớp học',
+            ),
+            NavigationDestination(
               icon: Icon(Icons.menu_book_outlined),
               selectedIcon: Icon(Icons.menu_book_rounded),
               label: 'Thư viện',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.event_outlined),
-              selectedIcon: Icon(Icons.event_rounded),
-              label: 'Phiên',
             ),
             NavigationDestination(
               icon: Icon(Icons.auto_awesome_outlined),
@@ -448,38 +449,6 @@ class _LibraryTab extends StatelessWidget {
             child: Center(
               child: Text(
                 'Chưa có quiz nào',
-                style: TextStyle(color: AppColors.inkMuted),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SessionsTab extends StatelessWidget {
-  const _SessionsTab();
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Phiên live',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          SizedBox(height: 4),
-          Text(
-            'Quản lý các buổi học trực tiếp',
-            style: TextStyle(color: AppColors.inkSecondary),
-          ),
-          Expanded(
-            child: Center(
-              child: Text(
-                'Chưa có phiên nào',
                 style: TextStyle(color: AppColors.inkMuted),
               ),
             ),
